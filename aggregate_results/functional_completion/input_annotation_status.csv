@@ -1,0 +1,11 @@
+SYMBOL,ENTREZID,Reactome_annotated,KEGG_annotated
+CAT,847,True,False
+ME2,4200,True,False
+SLC25A5,292,True,False
+NBR1,4077,True,False
+PINK1,65018,True,False
+COX5B,1329,True,False
+MTHFD2,10797,True,False
+GPX4,2879,True,False
+UCP2,7351,True,False
+MAVS,57506,True,False

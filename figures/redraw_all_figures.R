@@ -1,6 +1,6 @@
 # 论文修订版全部图件：重用原始结果，不改动上游分析或原CSV精度。
 # 图片文本仅黑/白；显示值统一两位小数；P值采用指定显示规则。
-# 运行：D:/R/R-4.6.1/bin/Rscript.exe redraw_all_figures.R
+# 运行：Rscript figures/redraw_all_figures.R（先设置PROJECT_ROOT）
 suppressPackageStartupMessages({
   library(ggplot2); library(patchwork); library(dplyr); library(tidyr)
   library(scales); library(pROC); library(igraph); library(ggrepel)
@@ -45,6 +45,11 @@ load_original <- function(filename) {
   assign("out_dir",final_output_dir,envir=.GlobalEnv)
 }
 save_final <- function(p,name,width=183,height=130,tags=TRUE) {
+  # 按论文大纲重排十张主图；原变量名保留，方便对应来源分析。
+  figure_names <- c(FigureS1="Figure2",Figure2="Figure3",Figure3="Figure4",
+    FigureS2="Figure5",Figure4="Figure6",FigureS3="Figure7",Figure5="Figure8",
+    FigureS4="Figure9",Figure6="Figure10")
+  if (name %in% names(figure_names)) name <- unname(figure_names[name])
   if (tags) p <- p + plot_annotation(tag_levels="A",tag_prefix=sub("^Figure","Figure ",name))
   p <- p & theme(text=element_text(family=font_family,colour="black"),
                  plot.tag=element_text(colour="black",size=10,face="bold"),plot.tag.position="topleft")
@@ -128,10 +133,14 @@ f3c <- ggplot(data.frame(AUC=app-opt),aes(AUC))+
   scale_x_continuous(labels=fmt2)+labs(x="Apparent AUC minus bootstrap optimism",y="Resamples",title="Bootstrap optimism correction")
 save_final(f3a/(f3b|f3c),"Figure3",height=155)
 
-# Figure S2：功能气泡图、路径棒棒糖图、STRING真实边网络。
+# Figure S2：GO、KEGG、Reactome补充及STRING真实边网络。
 load_original("22_fig5_6.R")
-go10 <- go[order(go$p.adjust),][seq_len(min(10,nrow(go))),]
-k10 <- kegg[order(kegg$p.adjust),][seq_len(min(10,nrow(kegg))),]
+functional_dir <- Sys.getenv("FUNCTIONAL_RESULTS_DIR",file.path(script_dir,"../aggregate_results/functional_completion"))
+reactome_file <- file.path(functional_dir,"Reactome_MSR_DEGs_full.csv")
+if (!file.exists(reactome_file)) stop("Missing Reactome completion table: ",reactome_file)
+reactome <- read.csv(reactome_file,stringsAsFactors=FALSE)
+go10 <- go[order(go$p.adjust),][seq_len(min(6,nrow(go))),]
+k10 <- kegg[order(kegg$p.adjust),][seq_len(min(6,nrow(kegg))),]
 go10$desc <- vapply(go10$Description,function(x)paste(strwrap(x,38),collapse="\n"),character(1))
 k10$desc <- vapply(k10$Description,function(x)paste(strwrap(x,38),collapse="\n"),character(1))
 s2a <- ggplot(go10,aes(ratio,reorder(desc,ratio),size=Count,fill=-log10(p.adjust)))+
@@ -151,16 +160,37 @@ set.seed(42);xy<-layout_in_circle(net)
 nd<-data.frame(gene=V(net)$name,x=xy[,1],y=xy[,2],degree=degree(net))
 ed<-merge(edges,nd,by.x="preferredName_A",by.y="gene")
 ed<-merge(ed,nd,by.x="preferredName_B",by.y="gene",suffixes=c("","end"))
-s2c <- ggplot()+geom_segment(data=ed,aes(x=x,y=y,xend=xend,yend=yend),colour="#94A9B5",linewidth=.7)+
+s2d <- ggplot()+geom_segment(data=ed,aes(x=x,y=y,xend=xend,yend=yend),colour="#94A9B5",linewidth=.7)+
   geom_point(data=nd,aes(x,y,size=degree),shape=21,fill="#D3E3EA",colour="black",stroke=.4)+
-  geom_text(data=nd,aes(x=x*1.18,y=y*1.18,label=gene),family=font_family,colour="black",size=3)+
-  scale_size_continuous(range=c(3,7),breaks=sort(unique(nd$degree)),name="Degree")+
-  coord_equal(xlim=c(-1.45,1.45),ylim=c(-1.4,1.4),clip="off")+
-  labs(title=paste0("STRING association network (",nrow(edges)," edges)"))+
-  theme_void(base_family=font_family)+theme(legend.position="bottom")
+  geom_text(data=nd,aes(x=x*1.22,y=y*1.22,label=gene,hjust=ifelse(x>.1,0,ifelse(x<-.1,1,.5))),family=font_family,colour="black",size=2.5)+
+  scale_size_continuous(range=c(2,5),breaks=sort(unique(nd$degree)),name="Degree")+
+  coord_cartesian(xlim=c(-1.75,1.75),ylim=c(-1.45,1.45),clip="off")+
+  labs(title=paste0("STRING associations (",nrow(edges)," edges)"))+
+  theme_void(base_family=font_family)+theme(legend.position="bottom",plot.title=element_text(size=10,face="bold"),
+      legend.text=element_text(size=7),legend.title=element_text(size=8))
+r6 <- reactome[!is.na(reactome$p.adjust) & reactome$p.adjust<.05,]
+r6 <- r6[order(r6$p.adjust,r6$pvalue),][seq_len(min(6,nrow(r6))),]
+r6$position <- rev(seq_len(nrow(r6)))
+r6$score <- -log10(pmax(r6$p.adjust,1e-300))
+r6$label <- vapply(r6$Description,function(x)paste(strwrap(x,35),collapse="\n"),character(1))
+s2c <- ggplot(r6,aes(x=score,y=position))+
+  geom_segment(aes(x=0,xend=score,y=position-.35,yend=position-.35),linewidth=2.5,colour="#ABC7D3")+
+  geom_text(aes(x=0,y=position+.18,label=label),hjust=0,vjust=.5,colour="black",family=font_family,size=2.3,lineheight=.95)+
+  scale_x_continuous(labels=fmt2,expand=expansion(mult=c(.02,.20)))+
+  scale_y_continuous(limits=c(.4,nrow(r6)+.6),breaks=NULL)+
+  labs(x=expression(-log[10](FDR)),y=NULL,title="Reactome enrichment",subtitle="Four pathways; FDR < 0.05")+
+  theme(axis.line.y=element_blank(),axis.ticks.y=element_blank(),plot.margin=margin(5,10,5,5))
 s2a <- s2a + theme(legend.position="right") + scale_x_continuous(labels=fmt2,expand=expansion(mult=c(.1,.15)))
 s2b <- s2b + theme(legend.position="right") + scale_x_continuous(labels=fmt2,expand=expansion(mult=c(.1,.15)))
-save_final(s2a/s2b/s2c,"FigureS2",height=245)
+s2a <- s2a + labs(title="Figure 5A. GO biological processes") +
+  guides(size=guide_legend(keyheight=unit(3,"mm")),fill=guide_colourbar(barheight=unit(16,"mm"))) +
+  theme(legend.spacing.y=unit(1,"mm"),legend.key.height=unit(3,"mm"))
+s2b <- s2b + labs(title="Figure 5B. KEGG pathways") +
+  guides(size=guide_legend(keyheight=unit(3,"mm")),fill=guide_colourbar(barheight=unit(16,"mm"))) +
+  theme(legend.spacing.y=unit(1,"mm"),legend.key.height=unit(3,"mm"))
+s2c <- s2c + labs(title="Figure 5C. Reactome enrichment") + theme(plot.margin=margin(3,3,3,3,"mm"))
+s2d <- s2d + labs(title="Figure 5D. STRING associations (7 edges)") + theme(plot.margin=margin(3,3,3,3,"mm"),plot.title=element_text(size=9))
+save_final(s2a/s2b/(wrap_elements(full=s2c)|wrap_elements(full=s2d))+plot_layout(heights=c(1,1,1.25)),"FigureS2",height=180,tags=FALSE)
 
 # Figure 4：固定系数模型的外部评估；决策曲线为数据集内数学汇总。
 f4a <- ggplot(roc_df,aes(fpr,tpr,colour=dataset))+
@@ -211,10 +241,9 @@ f5d<-ggplot(ct,aes(FDR,celltype))+
   geom_segment(aes(x=0,xend=FDR,yend=celltype),colour="#B7CBD6",linewidth=.7)+
   geom_point(size=2.6,colour="#638CAE")+
   geom_vline(xintercept=.05,linetype=2,linewidth=.3)+
-  geom_text(aes(label=sprintf("%.2f",FDR)),hjust=-.3,colour="black",family=font_family,size=2.8)+
+  geom_text(aes(label=ifelse(FDR<.001,"<0.001",sprintf("%.3f",FDR))),hjust=-.3,colour="black",family=font_family,size=2.8)+
   scale_x_continuous(limits=c(0,1.13),breaks=c(0,.25,.5,.75,1),labels=fmt2)+
   labs(x="Benjamini-Hochberg FDR",y=NULL,title="Patient-level composition tests")
-save_final((f5a|f5b)/(f5c|f5d),"Figure5",height=165)
 
 state_plot<-function(d,title,ylab){
  ggplot(d,aes(group,value,fill=group))+geom_boxplot(width=.6,linewidth=.35,outlier.size=.8)+
@@ -234,7 +263,8 @@ s3c<-ggplot(pb,aes(condition,log2CPM,fill=condition))+
   scale_fill_manual(values=c("#B7C8D4","#D99270","#AF4D56"),guide="none")+
   scale_y_continuous(labels=fmt2)+labs(x=NULL,y="Aggregated normalized expression (log2)",title="GSE116222 epithelial samples")+
   theme(axis.text.x=element_text(angle=30,hjust=1))
-save_final((s3a|s3b)/s3c,"FigureS3",height=165)
+save_final(s3a|s3b,"FigureS3",height=100)
+save_final((f5a|f5b)/(f5c|f5d)/s3c+plot_layout(heights=c(1,1,0.9)),"Figure5",height=195)
 
 ev<-data.frame(stage=factor(c("Discovery","Internal assessment","External assessment","Single-cell context","Spatial context"),
   levels=rev(c("Discovery","Internal assessment","External assessment","Single-cell context","Spatial context"))),

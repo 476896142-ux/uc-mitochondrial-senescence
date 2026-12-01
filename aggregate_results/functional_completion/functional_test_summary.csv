@@ -1,0 +1,4 @@
+"database","input_genes","annotated_input_genes","background_genes","tested_overlap_terms","FDR05_terms","minGSSize","maxGSSize","adjustment","universe"
+"Reactome",10,10,11591,60,4,10,500,"BH","database-wide annotated genes; no explicit experimental universe"
+"GO_BP",10,10,18842,558,114,10,500,"BH","database-wide annotated genes; no explicit experimental universe"
+"KEGG",10,9,9473,44,6,10,500,"BH","database-wide annotated genes; no explicit experimental universe"

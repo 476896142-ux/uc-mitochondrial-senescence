@@ -1,0 +1,21 @@
+"gene","message","meta_logFC","meta_P","I2","FDR"
+"ATF3","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",0.573709704347318,2.48108544566534e-05,0,7.01207308539744e-05
+"EREG","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",0.491752656811249,0.00566064263529362,0,0.00977510271662924
+"FCF1","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",-0.117450132088435,0.023637215659255,0,0.0356278292711597
+"GADD45A","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",-0.248747520877033,5.39526539051888e-05,0,0.000143036483900377
+"MRGPRF","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",0.521490887365753,4.52759992591176e-11,0,3.08276289073109e-10
+"PPP1R15A","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",0.367062362857784,6.47314872155301e-05,0,0.000169101073970607
+"RAB12","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",0.132718764411423,0.0114304596692464,0,0.0184741577118354
+"SFXN1","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",-1.01139349631531,3.65097511124877e-66,0,1.43684125503195e-62
+"SOCS2","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",-0.438507253454344,8.48250938479908e-16,0,1.05642138240116e-14
+"ZC3H12A","Fisher scoring algorithm may have gotten stuck at a local maximum.
+Setting tau^2 = 0. Check the profile likelihood plot with profile().",1.17002561338375,1.59616369039439e-29,0,1.17414994458824e-27

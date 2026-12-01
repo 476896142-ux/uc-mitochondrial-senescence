@@ -1,0 +1,21 @@
+"gene","group","mean_expr"
+"MTHFD2","B | diseased",0.170032189142692
+"MTHFD2","B | healthy",0.212970401833572
+"MTHFD2","M/DC | diseased",0.594588150474573
+"MTHFD2","M/DC | healthy",0.442724222644601
+"MTHFD2","NK | diseased",0.25407303211119
+"MTHFD2","NK | healthy",0.102666220982342
+"MTHFD2","T | diseased",0.208467736195668
+"MTHFD2","T | healthy",0.151920835447769
+"MTHFD2","unknown | diseased",0.326254929702309
+"MTHFD2","unknown | healthy",0.188369735766661
+"ME2","B | diseased",0.0812344218282091
+"ME2","B | healthy",0.130674075051159
+"ME2","M/DC | diseased",0.210829493528067
+"ME2","M/DC | healthy",0.163939596537562
+"ME2","NK | diseased",0.121706710774923
+"ME2","NK | healthy",0.145772453472023
+"ME2","T | diseased",0.0920460118834975
+"ME2","T | healthy",0.097954946334407
+"ME2","unknown | diseased",0.144562194128611
+"ME2","unknown | healthy",0.0983487444198162

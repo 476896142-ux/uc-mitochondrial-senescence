@@ -1,0 +1,9 @@
+"dataset","comparison","pair","AUC"
+"GSE193677","UC inflamed vs control","MTHFD2+ME2",0.779220779220779
+"GSE193677","UC inflamed vs control","MTHFD2+COX5B",0.855418592706728
+"GSE193677","UC non-inflamed vs control","MTHFD2+ME2",0.614874342489772
+"GSE193677","UC non-inflamed vs control","MTHFD2+COX5B",0.644973699590883
+"GSE179285","UC inflamed vs control","MTHFD2+ME2",0.981884057971015
+"GSE179285","UC uninflamed vs control","MTHFD2+ME2",0.6875
+"GSE179285","UC inflamed vs control","MTHFD2+COX5B",0.963768115942029
+"GSE179285","UC uninflamed vs control","MTHFD2+COX5B",0.629166666666667

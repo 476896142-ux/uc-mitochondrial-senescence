@@ -1,0 +1,20 @@
+accession,source_url,local_path_relative_to_PROJECT_ROOT,note
+GSE75214,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75214,02_data/series_matrix/GSE75214_series_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE87466,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE87466,02_data/series_matrix/GSE87466_series_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE38713,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE38713,02_data/series_matrix/GSE38713_series_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE193677,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193677,02_data/GSE193677/GSE193677_series_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE193677,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193677,02_data/GSE193677/GSE193677_MSCCR_Biopsy_counts.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE179285,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179285,02_data/GSE179285/GSE179285_series_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE16879,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE16879,02_data/GSE16879/GSE16879_series_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE116222,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116222,02_data/GSE116222/GSE116222_Expression_matrix.txt.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GPL13158,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13158,02_data/GPL/GPL13158.annot.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GPL6244,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6244,02_data/GPL/GPL6244.annot.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GPL6480,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6480,02_data/GPL/GPL6480.annot.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE125527,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125527,02_data/GSE125527/GSE125527_cell_metadata.csv.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE125527,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125527,02_data/GSE125527/GSE125527_gene_id_rownames.csv.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE125527,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125527,02_data/GSE125527/GSE125527_cell_id_colnames.csv.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSE125527,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125527,02_data/GSE125527/GSE125527_UMI_cell_table_sparse.csv.gz,"Download the named series matrix, platform annotation, or supplementary data file"
+GSM5695834,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5695834,02_data/GSE189184/B8/,Extract filtered_feature_bc_matrix/ and spatial/ from the public Space Ranger archive
+GSM5695839,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5695839,02_data/GSE189184/B13/,Extract filtered_feature_bc_matrix/ and spatial/ from the public Space Ranger archive
+GSM5695837,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5695837,02_data/GSE189184/B10/,Extract filtered_feature_bc_matrix/ and spatial/ from the public Space Ranger archive
+GSM5695843,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5695843,02_data/GSE189184/C5/,Extract filtered_feature_bc_matrix/ and spatial/ from the public Space Ranger archive

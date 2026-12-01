@@ -1,0 +1,12 @@
+package,version
+pandas,3.0.5
+numpy,2.5.3
+scipy,1.18.1
+matplotlib,3.11.2
+seaborn,0.13.2
+openpyxl,3.1.5
+xlrd,2.0.2
+anndata,0.13.4
+pymupdf,2.2
+requests,2.34.2
+scikit-learn,1.9.1
